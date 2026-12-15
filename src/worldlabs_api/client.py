@@ -99,7 +99,9 @@ class WorldLabsClient:
     def list_worlds(
         self, request: models.ListWorldsRequest | None = None
     ) -> models.ListWorldsResponse:
-        json_data = request.model_dump(exclude_none=True) if request else {}
+        json_data = (
+            request.model_dump(mode="json", exclude_none=True) if request else {}
+        )
         response = self._request("POST", "/marble/v1/worlds:list", json_data=json_data)
         return models.ListWorldsResponse.model_validate(response.json())
 
@@ -216,7 +218,9 @@ class AsyncWorldLabsClient:
     async def list_worlds(
         self, request: models.ListWorldsRequest | None = None
     ) -> models.ListWorldsResponse:
-        json_data = request.model_dump(exclude_none=True) if request else {}
+        json_data = (
+            request.model_dump(mode="json", exclude_none=True) if request else {}
+        )
         response = await self._request("POST", "/marble/v1/worlds:list", json_data=json_data)
         return models.ListWorldsResponse.model_validate(response.json())
 
